@@ -46,17 +46,17 @@
 
 % Format of the section titles
 \titleformat{\section}{
-\scshape\Large\raggedright}{}{0em}{}[\titlerule] % smallcaps, Large, continuous line - looks better if two columns, might look a bit too dramatic if just one ;) 
+\scshape\Large\raggedright\color{cvPrimary}}{}{0em}{}[\color{cvOutline}\titlerule] % smallcaps, Large, continuous line - looks better if two columns, might look a bit too dramatic if just one ;) 
 \titlespacing{\section}{0pt}{12pt}{5pt} % Spacing around titles {<left spacing>}{<before spacing>}{<after spacing>}
 %----------------------------------------------------
 
- \newcommand{\cvkeyword}[3]{
- \colorbox{#2}{\textcolor{#3}{#1}} \phantom{}%
+ \newcommand{\cvkeyword}[1]{
+ \colorbox{cvOutline}{\textcolor{cvText}{#1}} \phantom{}%
  }
  
 %------------------------
 \newcommand{\cvtag}[1]{% from alta-cv: https://www.overleaf.com/latex/templates/altacv-template/trgqjpwnmtgv
-  \tikz[baseline]\node[draw=black!40,rounded corners,inner sep=0.4em]{\color{black!50}#1};
+  \tikz[baseline]\node[draw=cvOutline,rounded corners,inner sep=0.4em]{\color{cvTextMuted}#1};
 }
 
 
@@ -92,9 +92,9 @@
     % sets the distance from the text to the border of the bubble center node
     distance text center bubble = 0.5cm,
     % set center bubble color
-    bubble center node color = pblue,
+    bubble center node color = cvAccent,
     % define the list of colors usable in the diagram
-    set color list = {materialcyan, orange, green, materialorange, materialteal, materialamber, materialindigo, materialgreen, materiallime},
+    set color list = {cvPrimary, cvSecondary, cvOutline, cvAccent, cvMutedSurface},
     % sets the opacity at which the bubbles are shown
     bubble fill opacity = 0.6,
     % sets the opacity at which the bubble text is shown
@@ -128,8 +128,8 @@
 
 
 %----------------------------------------------------- font highlighting / boxes with background color 
-\newcommand{\bg}[3]{\colorbox{#1}{\bfseries\color{#2}#3}}
-\newcommand{\bgupper}[3]{\colorbox{#1}{\color{#2}\huge\bfseries\MakeUppercase{#3}}}
+\newcommand{\bg}[1]{\colorbox{cvAccent}{\bfseries\color{cvTextInverse}#1}}
+\newcommand{\bgupper}[1]{\colorbox{cvAccent}{\color{cvTextInverse}\huge\bfseries\MakeUppercase{#1}}}
 
 %------------------------- Bubble Diagram
 \newcommand{\bubblediagram}[1]{\smartdiagram[bubble diagram]{#1}}
@@ -171,13 +171,13 @@
 }
 
 %---------------------------------------------------------
-\newcommand{\barrule}[3]{\hspace{0.5em}
-{\color{#3}\rule[\baselineskip]{#1\textwidth}{#2}}\vspace{0.5em}
+\newcommand{\barrule}[2]{\hspace{0.5em}
+{\color{cvAccent}\rule[\baselineskip]{#1\textwidth}{#2}}\vspace{0.5em}
 }
 
-\newcommand{\cvevent}[6]{{#1} & \textbf{#2}\newline\textsc{#3} $\cdot$ {#4 ~\faMapMarker}\newline{\color{black!70}\footnotesize #5}\vspace{1.5em} & \raisebox{-0.7\height}{\includegraphics[height=1cm]{#6}}}
+\newcommand{\cvevent}[6]{{\color{cvTextMuted}#1} & \textbf{#2}\newline\textsc{#3} $\cdot$ \textcolor{cvAccent}{#4 ~\faMapMarker}\newline{\color{cvText}\footnotesize #5}\vspace{\cvEntryGap} & \raisebox{-0.7\height}{\includegraphics[height=1cm]{#6}}}
 
-\newcommand{\cvdegree}[6]{{#1} & \textbf{#2}\newline\textsc{#3} $\cdot$ {#4 {\phantom{i}\footnotesize ~\faUniversity}}\newline{\color{black!70}\scriptsize #5}\vspace{0.5em} & \raisebox{-0.7\height}{\includegraphics[height=0.5cm]{#6}}}
+\newcommand{\cvdegree}[6]{{\color{cvTextMuted}#1} & \textbf{#2}\newline\textsc{#3} $\cdot$ \textcolor{cvAccent}{#4 {\phantom{i}\footnotesize ~\faUniversity}}\newline{\color{cvText}\scriptsize #5}\vspace{\cvEntryGap} & \raisebox{-0.7\height}{\includegraphics[height=0.5cm]{#6}}}
 
 
 
@@ -188,23 +188,23 @@
 
 % -----------------------------------------------------------------------------------
 
-\newcommand{\simpleheader}[5]{
+\newcommand{\simpleheader}[3]{
 \tikz[remember picture,overlay] {%
-\node[rectangle, fill=#1, anchor=north, minimum width=\paperwidth, minimum height=3.5cm](header) at (current page.north){};%
+\node[rectangle, fill=cvPrimary, anchor=north, minimum width=\paperwidth, minimum height=3.5cm](header) at (current page.north){};%
 \node[draw=none, align=left](name) at (header) {%
-{\Huge \color{#5} #2 \textbf{#3} }%
+{\Huge \color{cvTextInverse} #1 \textbf{#2} }%
 };%
-\node[draw=none, below](description) at (name.south) {\color{white}#4};% 
+\node[draw=none, below](description) at (name.south) {\color{cvTextInverse}#3};% 
 }\vspace{-0.7cm}%
 }
 
 
-\newcommand{\infobubble}[4]{
+\newcommand{\infobubble}[2]{
 \scalebox{1.3}{
 \begin{tikzpicture}
-\draw[draw=#2,fill=#2] (0,0) circle (0.2cm);
-\node[] at (0,0) {\color{#3}\textbf{#1}};
-\node[right=0.2cm] at (0,0) {\texttt{#4}};
+\draw[draw=cvAccent,fill=cvAccent] (0,0) circle (0.2cm);
+\node[] at (0,0) {\color{cvTextInverse}\textbf{#1}};
+\node[right=0.2cm] at (0,0) {\color{cvText}\texttt{#2}};
 \end{tikzpicture}
 }
 }

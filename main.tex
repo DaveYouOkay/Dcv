@@ -2,9 +2,7 @@
 % https://www.latextemplates.com/template/twenty-seconds-resumecv
 % https://www.latextemplates.com/template/friggeri-resume-cv
 
-\documentclass[lighthipster]{simplehipstercv}
-% available options are: darkhipster, lighthipster, pastel, allblack, grey, verylight, withoutsidebar
-% withoutsidebar
+\documentclass[theme-orchid]{simplehipstercv}
 \usepackage[utf8]{inputenc}
 \usepackage[default]{raleway}
 \usepackage[margin=1cm, a4paper]{geometry}
@@ -31,7 +29,7 @@
 
 \section*{Start}
 
-\simpleheader{headercolour}{Jack}{Sparrow}{Captain}{white}
+\simpleheader{Jack}{Sparrow}{Captain}
 
 
 
@@ -59,13 +57,13 @@
     \roundpic{jack.jpg}
 \end{center}
 
-\bg{cvgreen}{white}{About me}\\[0.5em]
+\bg{About me}\\[0.5em]
 
 {\footnotesize
 \lorem\lorem\lorem}
 \bigskip
 
-\bg{cvgreen}{white}{personal} \\[0.5em]
+\bg{personal} \\[0.5em]
 Jack Sparrow
 
 nationality: English 
@@ -74,7 +72,7 @@ nationality: English
 
 \bigskip
 
-\bg{cvgreen}{white}{Areas of specialization} \\[0.5em]
+\bg{Areas of specialization} \\[0.5em]
 
 Privateering ~•~ Bucaneering ~•~ Parler ~•~ Rum
 
@@ -84,12 +82,12 @@ Privateering ~•~ Bucaneering ~•~ Parler ~•~ Rum
 
 \bigskip
 
-\bg{cvgreen}{white}{Interests}\\[0.5em]
+\bg{Interests}\\[0.5em]
 
 \lorem
 \bigskip
 
-\bg{cvgreen}{white}{Interests}\\[0.5em]
+\bg{Interests}\\[0.5em]
 
 \texttt{R} ~/~ \texttt{Android} ~/~ \texttt{Linux}
 
@@ -99,10 +97,10 @@ Privateering ~•~ Bucaneering ~•~ Parler ~•~ Rum
 
 \vspace{4em}
 
-\infobubble{\faAt}{cvgreen}{white}{jack@sparrow.org}
-\infobubble{\faTwitter}{cvgreen}{white}{@sparrow}
-\infobubble{\faFacebook}{cvgreen}{white}{Jack Sparrow}
-\infobubble{\faGithub}{cvgreen}{white}{sparrow}
+\infobubble{\faAt}{jack@sparrow.org}
+\infobubble{\faTwitter}{@sparrow}
+\infobubble{\faFacebook}{Jack Sparrow}
+\infobubble{\faGithub}{sparrow}
 
 \phantom{turn the page}
 
@@ -115,34 +113,34 @@ Privateering ~•~ Bucaneering ~•~ Parler ~•~ Rum
 \section*{Short Resumé}
 
 \begin{tabular}{r| p{0.5\textwidth} c}
-    \cvevent{2018--2021}{Captain of the Black Pearl}{Lead}{East Indies \color{cvred}}{Finally got the goddamn ship back.\lorem\lorem\lorem}{disney.png} \\
-    \cvevent{2016--2017}{Captain of the Black Pearl}{Lead}{Tortuga \color{cvred}}{Found a secret treasure, lost the ship. \lorem\lorem}{medal.jpeg}
+    \cvevent{2018--2021}{Captain of the Black Pearl}{Lead}{East Indies}{Finally got the goddamn ship back.\lorem\lorem\lorem}{disney.png} \\
+    \cvevent{2016--2017}{Captain of the Black Pearl}{Lead}{Tortuga}{Found a secret treasure, lost the ship. \lorem\lorem}{medal.jpeg}
 \end{tabular}
 \vspace{3em}
 
 \begin{minipage}[t]{0.35\textwidth}
 \section*{Degrees}
 \begin{tabular}{r p{0.6\textwidth} c}
-    \cvdegree{1710}{Captain}{Certified}{Tortuga Uni \color{headerblue}}{}{disney.png} \\
-    \cvdegree{1715}{Bucaneering}{M.A.}{London \color{headerblue}}{}{medal.jpeg} \\
-    \cvdegree{1720}{Bucaneering}{B.A.}{London \color{headerblue}}{}{medal.jpeg}
+    \cvdegree{1710}{Captain}{Certified}{Tortuga Uni}{}{disney.png} \\
+    \cvdegree{1715}{Bucaneering}{M.A.}{London}{}{medal.jpeg} \\
+    \cvdegree{1720}{Bucaneering}{B.A.}{London}{}{medal.jpeg}
 \end{tabular}
 \end{minipage}\hfill
 \begin{minipage}[t]{0.3\textwidth}
 \section*{Programming}
 \begin{tabular}{r @{\hspace{0.5em}}l}
-     \bg{skilllabelcolour}{iconcolour}{html, css} &  \barrule{0.4}{0.5em}{cvpurple}\\
-     \bg{skilllabelcolour}{iconcolour}{\LaTeX} & \barrule{0.55}{0.5em}{cvgreen} \\
-     \bg{skilllabelcolour}{iconcolour}{python} & \barrule{0.5}{0.5em}{cvpurple} \\
-     \bg{skilllabelcolour}{iconcolour}{R} & \barrule{0.25}{0.5em}{cvpurple} \\
-     \bg{skilllabelcolour}{iconcolour}{javascript} & \barrule{0.1}{0.5em}{cvpurple} \\
+     \bg{html, css} &  \barrule{0.4}{0.5em}\\
+     \bg{\LaTeX} & \barrule{0.55}{0.5em} \\
+     \bg{python} & \barrule{0.5}{0.5em} \\
+     \bg{R} & \barrule{0.25}{0.5em} \\
+     \bg{javascript} & \barrule{0.1}{0.5em} \\
 \end{tabular}
 \end{minipage}
 
 \section*{Curriculum}
 \begin{tabular}{r| p{0.5\textwidth} c}
-    \cvevent{2018--2021}{Captain of the Black Pearl}{Lead}{East Indies \color{cvred}}{Finally got the goddamn ship back. \lorem}{disney.png} \\
-    \cvevent{2019}{Freelance Pirate}{Bucaneering}{Tortuga \color{cvred}}{This and that. The usual, aye?  \lorem}{medal.jpeg} \\
+    \cvevent{2018--2021}{Captain of the Black Pearl}{Lead}{East Indies}{Finally got the goddamn ship back. \lorem}{disney.png} \\
+    \cvevent{2019}{Freelance Pirate}{Bucaneering}{Tortuga}{This and that. The usual, aye?  \lorem}{medal.jpeg} \\
 \end{tabular}
 \vspace{3em}
 
@@ -158,9 +156,9 @@ Privateering ~•~ Bucaneering ~•~ Parler ~•~ Rum
 \section*{Languages}
 \begin{tabular}{l | ll}
 \textbf{English} & C2 & {\phantom{x}\footnotesize mother tongue} \\
-\textbf{French} & C2 & \pictofraction{\faCircle}{cvgreen}{3}{black!30}{1}{\tiny} \\
-\textbf{Spanish} & C2 & \pictofraction{\faCircle}{cvgreen}{1}{black!30}{3}{\tiny} \\
-\textbf{Italian} & C2 & \pictofraction{\faCircle}{cvgreen}{3}{black!30}{1}{\tiny}
+\textbf{French} & C2 & \pictofraction{\faCircle}{cvAccent}{3}{black!30}{1}{\tiny} \\
+\textbf{Spanish} & C2 & \pictofraction{\faCircle}{cvAccent}{1}{black!30}{3}{\tiny} \\
+\textbf{Italian} & C2 & \pictofraction{\faCircle}{cvAccent}{3}{black!30}{1}{\tiny}
 \end{tabular}
 \bigskip
 
@@ -191,8 +189,8 @@ Privateering ~•~ Bucaneering ~•~ Parler ~•~ Rum
 %----------------------------------------------------------------------------------------
 \setlength{\parindent}{0pt}
 \begin{minipage}[t]{\rightcolwidth}
-\begin{center}\fontfamily{\sfdefault}\selectfont \color{black!70}
-{\small Jack Sparrow \icon{\faEnvelopeO}{cvgreen}{} The Black Pearl \icon{\faMapMarker}{cvgreen}{} Tortuga \icon{\faPhone}{cvgreen}{} 0099/333 5647380 \newline\icon{\faAt}{cvgreen}{} \protect\url{jack@sparrow.com}
+\begin{center}\fontfamily{\sfdefault}\selectfont
+{\small Jack Sparrow \icon{\faEnvelopeO}{cvAccent}{} The Black Pearl \icon{\faMapMarker}{cvAccent}{} Tortuga \icon{\faPhone}{cvAccent}{} 0099/333 5647380 \newline\icon{\faAt}{cvAccent}{} \protect\url{jack@sparrow.com}
 }
 \end{center}
 \end{minipage}
