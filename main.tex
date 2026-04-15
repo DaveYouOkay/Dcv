@@ -1,200 +1,215 @@
-% a mashup of hipstercv, friggeri and twenty cv
-% https://www.latextemplates.com/template/twenty-seconds-resumecv
-% https://www.latextemplates.com/template/friggeri-resume-cv
+%% HOW TO EDIT
+%% ── Change theme   → line 9:  \documentclass[theme-NAME]{resume}
+%% ── Change font    → line 11: \usepackage[sfdefault]{FONT}
+%% ── Change margins → line 12: \usepackage[margin=Xcm, a4paper]{geometry}
 
-\documentclass[theme-orchid]{simplehipstercv}
+\documentclass{resume}
 \usepackage[utf8]{inputenc}
-\usepackage[default]{raleway}
+\usepackage[sfdefault]{inter}
 \usepackage[margin=1cm, a4paper]{geometry}
 
+%% ── Identity ────────────────────────────────────────────────────────────────
+\newcommand{\cvFirstName}{David}
+\newcommand{\cvLastName}{Bezin}
+\newcommand{\cvPicture}{image/david.jpg}
 
-%------------------------------------------------------------------ Variablen
+\newcommand{\cvRole}{%
+  Student in 5th Year of Virtual Reality Engineering at
+  \\ \'{E}cole Sup\'{e}rieure de G\'{e}nie Informatique, Paris (France)%
+}
+\newcommand{\cvPosition}{Fullstack Web Developer at ACENSI, Paris (France)}
 
-\newlength{\rightcolwidth}
-\newlength{\leftcolwidth}
-\setlength{\leftcolwidth}{0.23\textwidth}
-\setlength{\rightcolwidth}{0.75\textwidth}
+%% ── Contact ─────────────────────────────────────────────────────────────────
+\newcommand{\cvPhone}{+33616250191}
+\newcommand{\cvPhoneDisplay}{+33 6 16 25 01 91}
+\newcommand{\cvEmail}{david.bezin@proton.me}
+\newcommand{\cvSite}{david-bezin.fr}
+\newcommand{\cvGithub}{daveyouokay}
+\newcommand{\cvLinkedin}{david-bzn}
 
-%------------------------------------------------------------------
-\title{New Simple CV}
-\author{\LaTeX{} Ninja}
-\date{June 2019}
+%% ── Layout constants ─────────────────────────────────────────────────────────
+%% Adjust these if content overflows or leaves too much space.
+\newlength{\cvTimelineTextWidth} \setlength{\cvTimelineTextWidth}{0.82\textwidth}
+\newlength{\cvEduTextWidth}      \setlength{\cvEduTextWidth}{0.82\textwidth}
 
+\title{\cvLastName~\cvFirstName~- CV 2026}
+\author{\cvFirstName~\cvLastName}
+\date{April 2026}
 \pagestyle{empty}
+
+%% ════════════════════════════════════════════════════════════════════════════
 \begin{document}
-
-
 \thispagestyle{empty}
-%-------------------------------------------------------------
 
-\section*{Start}
+%% ── Header ──────────────────────────────────────────────────────────────────
+\cvheader
+  {\cvFirstName}
+  {\cvLastName}
+  {\cvRole}
+  {\cvPosition}
+  {\cvPicture}
+  {%
+    \icon{\faEnvelope}{cvAccent}{\href{mailto:\cvEmail}{\cvEmail}}%
+    \icon{\faPhone}{cvAccent}{\href{tel:\cvPhone}{\cvPhoneDisplay}}%
+    \icon{\faGlobe}{cvAccent}{\cvSite}%
+    \icon{\faGithub}{cvAccent}{\cvGithub}%
+    \icon{\faLinkedin}{cvAccent}{\href{https://www.linkedin.com/in/\cvLinkedin}{\cvLinkedin}}%
+  }
 
-\simpleheader{Jack}{Sparrow}{Captain}
+\vspace{6pt}
+%% ── Professional Experience ─────────────────────────────────────────────────
+\section*{Professional Experience}
 
+\begin{tabular}{r | p{\cvTimelineTextWidth} c}
 
+  \cvWorkEvent
+    {2025--2026}
+    {ACENSI - DocsApp}
+    {Lead Web Developer}
+    {Courbevoie}
+    {Document management microservice embedded in the BoondManager CRM ecosystem.
+     HMAC auth, ephemeral JWT sessions, RBAC, temporal DB with full history,
+     secure streaming downloads, AI-assisted dev workflow.\par\smallskip
+     \cvtech{Angular 20}\cvtech{NgRx}\cvtech{Python 3.13}\cvtech{Flask}%
+     \cvtech{PostgreSQL}\cvtech{Docker}\cvtech{Cypress}\cvtech{Swagger}%
+     \cvtech{Agile}\cvtech{SCRUM}}
+    {image/acensi.png}
+    {\cvEntryGap} \\
 
-%------------------------------------------------
+  \cvWorkEvent
+    {2023--2025}
+    {ACENSI - SYNERIX $\cdot$  French Ministry of Armed Forces}
+    {Fullstack Web Developer}
+    {Courbevoie}
+    {Help-Desk platform for the French Ministry of Armed Forces.
+     Multi-tenant architecture, Azure SSO/AD, real-time notifications
+     (Socket.io + Redis), 100\% test coverage, RGAA accessibility, CI/CD,
+     immutable audit log.\par\smallskip
+     \cvtech{TypeScript}\cvtech{React}\cvtech{Redux}\cvtech{Node.js}%
+     \cvtech{Fastify}\cvtech{PostgreSQL}\cvtech{Redis}\cvtech{Docker}%
+     \cvtech{Jest}\cvtech{Cypress}\cvtech{Jenkins}}
+    {image/acensi.png}
+    {\cvEntryGap} \\
 
-% this has to be here so the paracols starts..
-\subsection*{}
-\vspace{4em}
+  \cvWorkEvent
+    {2022}
+    {Centre National de la Recherche Scientifique (C.N.R.S)}
+    {HelpDesk Support}
+    {Valbonne}
+    {IT support for research staff. Designed and built a database solution
+     migrating critical data from Excel to a structured Access DB with custom
+     forms.\par\smallskip
+     \cvtech{Microsoft Access}\cvtech{Database Design}\cvtech{Network Admin}}
+    {image/cnrs.png}
+    {\cvEntryGapEnd} \\
 
-\setlength{\columnsep}{1.5cm}
-\columnratio{0.23}[0.75]
-\begin{paracol}{2}
-\hbadness5000
-%\backgroundcolor{c[1]}[rgb]{1,1,0.8} % cream yellow for column-1 %\backgroundcolor{g}[rgb]{0.8,1,1} % \backgroundcolor{l}[rgb]{0,0,0.7} % dark blue for left margin
-
-\paracolbackgroundoptions
-
-% 0.9,0.9,0.9 -- 0.8,0.8,0.8
-
-
-\footnotesize
-{\setasidefontcolour
-\flushright
-\begin{center}
-    \roundpic{jack.jpg}
-\end{center}
-
-\bg{About me}\\[0.5em]
-
-{\footnotesize
-\lorem\lorem\lorem}
-\bigskip
-
-\bg{personal} \\[0.5em]
-Jack Sparrow
-
-nationality: English 
-
-1690
-
-\bigskip
-
-\bg{Areas of specialization} \\[0.5em]
-
-Privateering ~•~ Bucaneering ~•~ Parler ~•~ Rum
-
-\bigskip
-
-
-
-\bigskip
-
-\bg{Interests}\\[0.5em]
-
-\lorem
-\bigskip
-
-\bg{Interests}\\[0.5em]
-
-\texttt{R} ~/~ \texttt{Android} ~/~ \texttt{Linux}
-
-\texttt{R} ~/~ \texttt{Android} ~/~ \texttt{Linux}
-
-\texttt{R} ~/~ \texttt{Android} ~/~ \texttt{Linux}
-
-\vspace{4em}
-
-\infobubble{\faAt}{jack@sparrow.org}
-\infobubble{\faTwitter}{@sparrow}
-\infobubble{\faFacebook}{Jack Sparrow}
-\infobubble{\faGithub}{sparrow}
-
-\phantom{turn the page}
-
-\phantom{turn the page}
-}
-%-----------------------------------------------------------
-\switchcolumn
-
-\small
-\section*{Short Resumé}
-
-\begin{tabular}{r| p{0.5\textwidth} c}
-    \cvevent{2018--2021}{Captain of the Black Pearl}{Lead}{East Indies}{Finally got the goddamn ship back.\lorem\lorem\lorem}{disney.png} \\
-    \cvevent{2016--2017}{Captain of the Black Pearl}{Lead}{Tortuga}{Found a secret treasure, lost the ship. \lorem\lorem}{medal.jpeg}
 \end{tabular}
-\vspace{3em}
 
-\begin{minipage}[t]{0.35\textwidth}
-\section*{Degrees}
-\begin{tabular}{r p{0.6\textwidth} c}
-    \cvdegree{1710}{Captain}{Certified}{Tortuga Uni}{}{disney.png} \\
-    \cvdegree{1715}{Bucaneering}{M.A.}{London}{}{medal.jpeg} \\
-    \cvdegree{1720}{Bucaneering}{B.A.}{London}{}{medal.jpeg}
+%% ── Projects ────────────────────────────────────────────────────────────────
+\section*{Projects}
+
+\begin{tabular}{r | p{\cvTimelineTextWidth}}
+
+  \cvProjectEvent
+    {2026}
+    {Rainbow Six Siege in Unreal Engine~5}
+    {In development}
+    {Tactical shooter recreation with server-authoritative architecture,
+     dynamic destructible maps, client security.\par\smallskip
+     \cvtech{Unreal Engine 5}\cvtech{C++}\cvtech{Blueprints}\cvtech{Multiplayer}}
+    {\cvEntryGap} \\
+
+  \cvProjectEvent
+    {2025}
+    {SeenSpots}
+    {In development}
+    {Mobile app for saving and discovering locations from social media,
+     with recommendations and social sharing.\par\smallskip
+     \cvtech{React Native}\cvtech{TypeScript}\cvtech{Node.js}\cvtech{Prisma}%
+     \cvtech{PostgreSQL}\cvtech{Redis}\cvtech{Docker}\cvtech{Queue}}
+    {\cvEntryGap} \\
+
+  \cvProjectEvent
+    {2025}
+    {Touch of Music}
+    {}
+    {Immersive VR musical experience with scientifically accurate chord and
+     sound simulation.\par\smallskip
+     \cvtech{Unity}\cvtech{C\#}\cvtech{VR}\cvtech{Algorithms}%
+     \cvtech{String Simulation}\cvtech{Spatial Audio}\cvtech{Math}}
+    {\cvEntryGap} \\
+
+  \cvProjectEvent
+    {2025}
+    {Harmonie WFC}
+    {}
+    {Wave Function Collapse algorithm in Rust/Bevy, procedural assets via
+     Houdini and Blender.\par\smallskip
+     \cvtech{Rust}\cvtech{Bevy}\cvtech{Algorithms}\cvtech{Houdini}\cvtech{Blender}}
+    {\cvEntryGap} \\
+
+  \cvProjectEvent
+    {2024}
+    {Raid \& Conquer: God's Fury}
+    {}
+    {VR real-time strategy game with ECS architecture, card-based army growth,
+     multiplayer.\par\smallskip
+     \cvtech{Unity}\cvtech{C\#}\cvtech{ECS}\cvtech{VR}\cvtech{Blender}\cvtech{Multiplayer}}
+    {\cvEntryGapEnd} \\
+
 \end{tabular}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.3\textwidth}
-\section*{Programming}
-\begin{tabular}{r @{\hspace{0.5em}}l}
-     \bg{html, css} &  \barrule{0.4}{0.5em}\\
-     \bg{\LaTeX} & \barrule{0.55}{0.5em} \\
-     \bg{python} & \barrule{0.5}{0.5em} \\
-     \bg{R} & \barrule{0.25}{0.5em} \\
-     \bg{javascript} & \barrule{0.1}{0.5em} \\
+
+%% ── Education ───────────────────────────────────────────────────────────────
+\section*{Education}
+
+\begin{tabular}{r | p{\cvEduTextWidth}}
+
+  \cvEduEvent
+    {2024--2026}
+    {Virtual Reality \& Video Games Engineering - Master's degree}
+    {\'{E}cole Sup\'{e}rieure de G\'{e}nie Informatique, Paris (France)}
+    {C++, C\#, Rust, Unreal Engine, Unity, VR, Shader Programming, ECS,
+     Deep Learning, Neural Networks.}
+    {\cvEntryGap} \\
+
+  \cvEduEvent
+    {2023--2024}
+    {Virtual Reality \& Video Games Engineering - Bachelor's degree}
+    {\'{E}cole Sup\'{e}rieure de G\'{e}nie Informatique, Paris (France)}
+    {C++, C\#, C, Rust, Python, VR, Unreal Engine, Unity, Godot, Blender,
+     ECS, Neural Networks.}
+    {\cvEntryGap} \\
+
+  \cvEduEvent
+    {2021--2023}
+    {Digital Systems, Computer Science \& Networks (BTS / HND)}
+    {Lyc\'{e}e Les Eucalyptus, Nice (France)}
+    {C++, Qt, Qt Widgets, server architecture, networking, database design.}
+    {\cvEntryGapEnd} \\
+
+  %% Uncomment to keep :
+  %% \cvEduEvent
+  %%   {2018--2021}
+  %%   {Carpentry \& Woodworking Technician (Bac Professionnel)}
+  %%   {Lyc\'{e}e L\'{e}on Chiris, Grasse (France)}
+  %%   {Architectural design, project planning, construction management.}
+  %%   {\cvEntryGapEnd} \\
+
 \end{tabular}
+
+\vspace{0.5em}
+
+%% ── Languages & Interests ───────────────────────────────────────────────────
+\begin{minipage}[t]{0.28\textwidth}
+  \section*{Languages}
+  \centering
+  \cvLanguage{French}{Native}\quad\cvLanguage{English}{B2}
 \end{minipage}
-
-\section*{Curriculum}
-\begin{tabular}{r| p{0.5\textwidth} c}
-    \cvevent{2018--2021}{Captain of the Black Pearl}{Lead}{East Indies}{Finally got the goddamn ship back. \lorem}{disney.png} \\
-    \cvevent{2019}{Freelance Pirate}{Bucaneering}{Tortuga}{This and that. The usual, aye?  \lorem}{medal.jpeg} \\
-\end{tabular}
-\vspace{3em}
-
-\begin{minipage}[t]{0.3\textwidth}
-\section*{Certificates \& Grants}
-\begin{tabular}{>{\footnotesize\bfseries}r >{\footnotesize}p{0.55\textwidth}}
-    1708 & Captain's Certificates \\
-    1710 & Travel grant \\
-    1715--1716 & Grant from the Pirate's Company
-\end{tabular}
-\bigskip
-
-\section*{Languages}
-\begin{tabular}{l | ll}
-\textbf{English} & C2 & {\phantom{x}\footnotesize mother tongue} \\
-\textbf{French} & C2 & \pictofraction{\faCircle}{cvAccent}{3}{black!30}{1}{\tiny} \\
-\textbf{Spanish} & C2 & \pictofraction{\faCircle}{cvAccent}{1}{black!30}{3}{\tiny} \\
-\textbf{Italian} & C2 & \pictofraction{\faCircle}{cvAccent}{3}{black!30}{1}{\tiny}
-\end{tabular}
-\bigskip
-
-\end{minipage}\hfill
-\begin{minipage}[t]{0.3\textwidth}
-\section*{Publications}
-\begin{tabular}{>{\footnotesize\bfseries}r >{\footnotesize}p{0.7\textwidth}}
-    1729 & \emph{How I almost got killed by Lady Swan}, Tortuga Printing Press. \\
-    1720 & ``Privateering for Beginners'', in: \emph{The Pragmatic Pirate} (1/1720).
-\end{tabular}
-\bigskip
-
-\section*{Talks}
-\begin{tabular}{>{\footnotesize\bfseries}r >{\footnotesize}p{0.6\textwidth}}
-    Nov. 1726 & ``How I lost my ship (\& and how to get it back)'', at: \emph{Annual Pirate's Conference} in Tortuga, Nov. 1726.
-\end{tabular}
+\hfill
+\begin{minipage}[t]{0.68\textwidth}
+  \section*{Interests}
+  \centering
+  Video Games $\cdot$ Esports $\cdot$ Woodworking $\cdot$ Travel $\cdot$ New Technologies
 \end{minipage}
-
-
-
-
-
-
-\vfill{} % Whitespace before final footer
-
-%----------------------------------------------------------------------------------------
-%	FINAL FOOTER
-%----------------------------------------------------------------------------------------
-\setlength{\parindent}{0pt}
-\begin{minipage}[t]{\rightcolwidth}
-\begin{center}\fontfamily{\sfdefault}\selectfont
-{\small Jack Sparrow \icon{\faEnvelopeO}{cvAccent}{} The Black Pearl \icon{\faMapMarker}{cvAccent}{} Tortuga \icon{\faPhone}{cvAccent}{} 0099/333 5647380 \newline\icon{\faAt}{cvAccent}{} \protect\url{jack@sparrow.com}
-}
-\end{center}
-\end{minipage}
-
-\end{paracol}
 
 \end{document}

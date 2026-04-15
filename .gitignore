@@ -1,0 +1,12 @@
+# Ignore build artifacts and output
+build/
+output/
+
+# Or just specific LaTeX extensions if you ever build the root
+*.aux
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.pdf
