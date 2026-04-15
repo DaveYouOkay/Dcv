@@ -23,32 +23,32 @@
 %% ── Identity ────────────────────────────────────────────────────────────────
 %% The build scripts also read \cvFirstName and \cvLastName to name the PDF
 %% (e.g. CV_Doe_Jane_Light.pdf), so keep each one on a single line.
-\newcommand{\cvFirstName}{Jane}
-\newcommand{\cvLastName}{Doe}
-\newcommand{\cvPicture}{image/photo.png}
+\newcommand{\cvFirstName}{David}
+\newcommand{\cvLastName}{Bezin}
+\newcommand{\cvPicture}{image/david.jpg}
 
 \newcommand{\cvRole}{%
-  Master's Student in Computer Science at
-  \\ Example University, Springfield (Country)%
+  Student in 5th Year of Virtual Reality Engineering at
+  \\ \'{E}cole Sup\'{e}rieure de G\'{e}nie Informatique, Paris (France)%
 }
-\newcommand{\cvPosition}{Software Engineer at Example Corp, Springfield (Country)}
+\newcommand{\cvPosition}{Fullstack Web Developer at ACENSI, Paris (France)}
 
 %% ── Contact ─────────────────────────────────────────────────────────────────
-\newcommand{\cvPhone}{+10000000000}          % used in the tel: link
-\newcommand{\cvPhoneDisplay}{+1 000 000 0000} % what is printed
-\newcommand{\cvEmail}{jane.doe@example.com}
-\newcommand{\cvSite}{example.com}
-\newcommand{\cvGithub}{janedoe}
-\newcommand{\cvLinkedin}{jane-doe}
+\newcommand{\cvPhone}{+33616250191}          % used in the tel: link
+\newcommand{\cvPhoneDisplay}{+33 6 16 25 01 91} % what is printed
+\newcommand{\cvEmail}{david.bezin@proton.me}
+\newcommand{\cvSite}{david-bezin.fr}
+\newcommand{\cvGithub}{daveyouokay}
+\newcommand{\cvLinkedin}{david-bzn}
 
 %% ── Layout constants ─────────────────────────────────────────────────────────
 %% Adjust these if content overflows or leaves too much space.
 \newlength{\cvTimelineTextWidth} \setlength{\cvTimelineTextWidth}{0.82\textwidth}
 \newlength{\cvEduTextWidth}      \setlength{\cvEduTextWidth}{0.82\textwidth}
 
-\title{\cvLastName~\cvFirstName~- CV}
+\title{\cvLastName~\cvFirstName~- CV 2026}
 \author{\cvFirstName~\cvLastName}
-\date{\today}
+\date{April 2026}
 \pagestyle{empty}
 
 %% ════════════════════════════════════════════════════════════════════════════
@@ -80,39 +80,44 @@
 \begin{tabular}{r | p{\cvTimelineTextWidth} c}
 
   \cvWorkEvent
-    {2024--Now}
-    {Example Corp - Product Platform}
-    {Software Engineer}
-    {Springfield}
-    {Describe what you built and the impact it had in one to three lines.
-     Mention scale, responsibilities and results, e.g. ``Cut page load
-     time by 40\% for 10k daily users''.\par\smallskip
-     \cvtech{TypeScript}\cvtech{React}\cvtech{Node.js}\cvtech{PostgreSQL}%
-     \cvtech{Docker}\cvtech{CI/CD}\cvtech{Agile}}
-    {image/logo-a.png}
+    {2025--2026}
+    {ACENSI - DocsApp}
+    {Lead Web Developer}
+    {Courbevoie}
+    {Document management microservice embedded in the BoondManager CRM ecosystem.
+     HMAC auth, ephemeral JWT sessions, RBAC, temporal DB with full history,
+     secure streaming downloads, AI-assisted dev workflow.\par\smallskip
+     \cvtech{Angular 20}\cvtech{NgRx}\cvtech{Python 3.13}\cvtech{Flask}%
+     \cvtech{PostgreSQL}\cvtech{Docker}\cvtech{Cypress}\cvtech{Swagger}%
+     \cvtech{Agile}\cvtech{SCRUM}}
+    {image/acensi.png}
     {\cvEntryGap} \\
 
   \cvWorkEvent
-    {2022--2024}
-    {Example Corp - Internal Tools}
-    {Junior Developer}
-    {Springfield}
-    {Second role at the same company or a previous employer. Keep it short:
-     the main project, your contribution, and one measurable
-     outcome.\par\smallskip
-     \cvtech{Python}\cvtech{Flask}\cvtech{Redis}\cvtech{Jest}\cvtech{Git}}
-    {image/logo-a.png}
+    {2023--2025}
+    {ACENSI - SYNERIX $\cdot$  French Ministry of Armed Forces}
+    {Fullstack Web Developer}
+    {Courbevoie}
+    {Help-Desk platform for the French Ministry of Armed Forces.
+     Multi-tenant architecture, Azure SSO/AD, real-time notifications
+     (Socket.io + Redis), 100\% test coverage, RGAA accessibility, CI/CD,
+     immutable audit log.\par\smallskip
+     \cvtech{TypeScript}\cvtech{React}\cvtech{Redux}\cvtech{Node.js}%
+     \cvtech{Fastify}\cvtech{PostgreSQL}\cvtech{Redis}\cvtech{Docker}%
+     \cvtech{Jest}\cvtech{Cypress}\cvtech{Jenkins}}
+    {image/acensi.png}
     {\cvEntryGap} \\
 
   \cvWorkEvent
-    {2021}
-    {Sample Organization}
-    {IT Support Intern}
-    {Shelbyville}
-    {Internship or first job. Highlight one concrete thing you delivered,
-     such as a tool, a migration or a process you improved.\par\smallskip
-     \cvtech{SQL}\cvtech{Excel}\cvtech{Networking}}
-    {image/logo-b.png}
+    {2022}
+    {Centre National de la Recherche Scientifique (C.N.R.S)}
+    {HelpDesk Support}
+    {Valbonne}
+    {IT support for research staff. Designed and built a database solution
+     migrating critical data from Excel to a structured Access DB with custom
+     forms.\par\smallskip
+     \cvtech{Microsoft Access}\cvtech{Database Design}\cvtech{Network Admin}}
+    {image/cnrs.png}
     {\cvEntryGapEnd} \\
 
 \end{tabular}
@@ -125,30 +130,50 @@
 \begin{tabular}{r | p{\cvTimelineTextWidth}}
 
   \cvProjectEvent
-    {2025}
-    {Personal Project One}
+    {2026}
+    {Rainbow Six Siege in Unreal Engine~5}
     {In development}
-    {A one-line pitch of the project followed by the most interesting
-     technical challenge you solved.\par\smallskip
-     \cvtech{Rust}\cvtech{WebAssembly}\cvtech{Algorithms}}
+    {Tactical shooter recreation with server-authoritative architecture,
+     dynamic destructible maps, client security.\par\smallskip
+     \cvtech{Unreal Engine 5}\cvtech{C++}\cvtech{Blueprints}\cvtech{Multiplayer}}
+    {\cvEntryGap} \\
+
+  \cvProjectEvent
+    {2025}
+    {SeenSpots}
+    {In development}
+    {Mobile app for saving and discovering locations from social media,
+     with recommendations and social sharing.\par\smallskip
+     \cvtech{React Native}\cvtech{TypeScript}\cvtech{Node.js}\cvtech{Prisma}%
+     \cvtech{PostgreSQL}\cvtech{Redis}\cvtech{Docker}\cvtech{Queue}}
+    {\cvEntryGap} \\
+
+  \cvProjectEvent
+    {2025}
+    {Touch of Music}
+    {}
+    {Immersive VR musical experience with scientifically accurate chord and
+     sound simulation.\par\smallskip
+     \cvtech{Unity}\cvtech{C\#}\cvtech{VR}\cvtech{Algorithms}%
+     \cvtech{String Simulation}\cvtech{Spatial Audio}\cvtech{Math}}
+    {\cvEntryGap} \\
+
+  \cvProjectEvent
+    {2025}
+    {Harmonie WFC}
+    {}
+    {Wave Function Collapse algorithm in Rust/Bevy, procedural assets via
+     Houdini and Blender.\par\smallskip
+     \cvtech{Rust}\cvtech{Bevy}\cvtech{Algorithms}\cvtech{Houdini}\cvtech{Blender}}
     {\cvEntryGap} \\
 
   \cvProjectEvent
     {2024}
-    {Open Source Contribution}
+    {Raid \& Conquer: God's Fury}
     {}
-    {What the project is, what you contributed, and a link or star count if
-     it helps.\par\smallskip
-     \cvtech{Go}\cvtech{Kubernetes}\cvtech{Open Source}}
-    {\cvEntryGap} \\
-
-  \cvProjectEvent
-    {2023}
-    {School Team Project}
-    {}
-    {Team size, your role, and the result (grade, award, demo,
-     users).\par\smallskip
-     \cvtech{Unity}\cvtech{C\#}\cvtech{Blender}\cvtech{Teamwork}}
+    {VR real-time strategy game with ECS architecture, card-based army growth,
+     multiplayer.\par\smallskip
+     \cvtech{Unity}\cvtech{C\#}\cvtech{ECS}\cvtech{VR}\cvtech{Blender}\cvtech{Multiplayer}}
     {\cvEntryGapEnd} \\
 
 \end{tabular}
@@ -161,26 +186,33 @@
 
   \cvEduEvent
     {2024--2026}
-    {Master's Degree in Computer Science}
-    {Example University, Springfield (Country)}
-    {Main courses or specialization: Distributed Systems, Machine Learning,
-     Computer Graphics.}
+    {Virtual Reality \& Video Games Engineering - Master's degree}
+    {\'{E}cole Sup\'{e}rieure de G\'{e}nie Informatique, Paris (France)}
+    {C++, C\#, Rust, Unreal Engine, Unity, VR, Shader Programming, ECS,
+     Deep Learning, Neural Networks.}
     {\cvEntryGap} \\
 
   \cvEduEvent
-    {2021--2024}
-    {Bachelor's Degree in Computer Science}
-    {Example University, Springfield (Country)}
-    {Algorithms, Data Structures, Databases, Networks, Software Engineering.}
+    {2023--2024}
+    {Virtual Reality \& Video Games Engineering - Bachelor's degree}
+    {\'{E}cole Sup\'{e}rieure de G\'{e}nie Informatique, Paris (France)}
+    {C++, C\#, C, Rust, Python, VR, Unreal Engine, Unity, Godot, Blender,
+     ECS, Neural Networks.}
+    {\cvEntryGap} \\
+
+  \cvEduEvent
+    {2021--2023}
+    {Digital Systems, Computer Science \& Networks (BTS / HND)}
+    {Lyc\'{e}e Les Eucalyptus, Nice (France)}
+    {C++, Qt, Qt Widgets, server architecture, networking, database design.}
     {\cvEntryGapEnd} \\
 
-  %% Uncomment to add another entry (and change the gap of the one above
-  %% to {\cvEntryGap}):
+  %% Uncomment to keep :
   %% \cvEduEvent
   %%   {2018--2021}
-  %%   {High School Diploma}
-  %%   {Sample High School, Springfield (Country)}
-  %%   {Science track.}
+  %%   {Carpentry \& Woodworking Technician (Bac Professionnel)}
+  %%   {Lyc\'{e}e L\'{e}on Chiris, Grasse (France)}
+  %%   {Architectural design, project planning, construction management.}
   %%   {\cvEntryGapEnd} \\
 
 \end{tabular}
@@ -188,17 +220,16 @@
 \vspace{0.5em}
 
 %% ── Languages & Interests ───────────────────────────────────────────────────
-%% \cvLanguage{language}{level}
 \begin{minipage}[t]{0.28\textwidth}
   \section*{Languages}
   \centering
-  \cvLanguage{English}{Native}\quad\cvLanguage{Spanish}{B2}
+  \cvLanguage{French}{Native}\quad\cvLanguage{English}{B2}
 \end{minipage}
 \hfill
 \begin{minipage}[t]{0.68\textwidth}
   \section*{Interests}
   \centering
-  Hiking $\cdot$ Photography $\cdot$ Chess $\cdot$ Travel $\cdot$ Open Source
+  Video Games $\cdot$ Esports $\cdot$ Woodworking $\cdot$ Travel $\cdot$ New Technologies
 \end{minipage}
 
 \end{document}
