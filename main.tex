@@ -1,0 +1,204 @@
+%% ════════════════════════════════════════════════════════════════════════════
+%%  Dcv — main.tex
+%%
+%%  This is the only file you need to edit. Everything below is EXAMPLE data:
+%%  replace it with your own.
+%%
+%%  ── Change theme   → run  build.bat theme-NAME  (Windows)
+%%                      or   ./build.sh theme-NAME  (Linux / macOS)
+%%                      Theme list: see resume-themes.sty or README.md
+%%  ── Change font    → \usepackage[sfdefault]{FONT}   below
+%%  ── Change margins → \usepackage[margin=Xcm, a4paper]{geometry}   below
+%%  ── Your photo     → put it in image/ and update \cvPicture
+%%  ── Company logos  → put them in image/ and update each \cvWorkEvent
+%%
+%%  Special characters: write  \&  \%  \#  \$  \_  instead of  &  %  #  $  _
+%% ════════════════════════════════════════════════════════════════════════════
+
+\documentclass{resume}
+\usepackage[utf8]{inputenc}
+\usepackage[sfdefault]{inter}
+\usepackage[margin=1cm, a4paper]{geometry}
+
+%% ── Identity ────────────────────────────────────────────────────────────────
+%% The build scripts also read \cvFirstName and \cvLastName to name the PDF
+%% (e.g. CV_Doe_Jane_Light.pdf), so keep each one on a single line.
+\newcommand{\cvFirstName}{Jane}
+\newcommand{\cvLastName}{Doe}
+\newcommand{\cvPicture}{image/photo.png}
+
+\newcommand{\cvRole}{%
+  Master's Student in Computer Science at
+  \\ Example University, Springfield (Country)%
+}
+\newcommand{\cvPosition}{Software Engineer at Example Corp, Springfield (Country)}
+
+%% ── Contact ─────────────────────────────────────────────────────────────────
+\newcommand{\cvPhone}{+10000000000}          % used in the tel: link
+\newcommand{\cvPhoneDisplay}{+1 000 000 0000} % what is printed
+\newcommand{\cvEmail}{jane.doe@example.com}
+\newcommand{\cvSite}{example.com}
+\newcommand{\cvGithub}{janedoe}
+\newcommand{\cvLinkedin}{jane-doe}
+
+%% ── Layout constants ─────────────────────────────────────────────────────────
+%% Adjust these if content overflows or leaves too much space.
+\newlength{\cvTimelineTextWidth} \setlength{\cvTimelineTextWidth}{0.82\textwidth}
+\newlength{\cvEduTextWidth}      \setlength{\cvEduTextWidth}{0.82\textwidth}
+
+\title{\cvLastName~\cvFirstName~- CV}
+\author{\cvFirstName~\cvLastName}
+\date{\today}
+\pagestyle{empty}
+
+%% ════════════════════════════════════════════════════════════════════════════
+\begin{document}
+\thispagestyle{empty}
+
+%% ── Header ──────────────────────────────────────────────────────────────────
+%% Remove any \icon line you don't need.
+\cvheader
+  {\cvFirstName}
+  {\cvLastName}
+  {\cvRole}
+  {\cvPosition}
+  {\cvPicture}
+  {%
+    \icon{\faEnvelope}{cvAccent}{\href{mailto:\cvEmail}{\cvEmail}}%
+    \icon{\faPhone}{cvAccent}{\href{tel:\cvPhone}{\cvPhoneDisplay}}%
+    \icon{\faGlobe}{cvAccent}{\href{https://\cvSite}{\cvSite}}%
+    \icon{\faGithub}{cvAccent}{\href{https://github.com/\cvGithub}{\cvGithub}}%
+    \icon{\faLinkedin}{cvAccent}{\href{https://www.linkedin.com/in/\cvLinkedin}{\cvLinkedin}}%
+  }
+
+\vspace{6pt}
+%% ── Professional Experience ─────────────────────────────────────────────────
+%% \cvWorkEvent{dates}{company}{job title}{city}{description}{logo}{gap}
+%% Use {\cvEntryGap} between entries and {\cvEntryGapEnd} on the last one.
+\section*{Professional Experience}
+
+\begin{tabular}{r | p{\cvTimelineTextWidth} c}
+
+  \cvWorkEvent
+    {2024--Now}
+    {Example Corp - Product Platform}
+    {Software Engineer}
+    {Springfield}
+    {Describe what you built and the impact it had in one to three lines.
+     Mention scale, responsibilities and results, e.g. ``Cut page load
+     time by 40\% for 10k daily users''.\par\smallskip
+     \cvtech{TypeScript}\cvtech{React}\cvtech{Node.js}\cvtech{PostgreSQL}%
+     \cvtech{Docker}\cvtech{CI/CD}\cvtech{Agile}}
+    {image/logo-a.png}
+    {\cvEntryGap} \\
+
+  \cvWorkEvent
+    {2022--2024}
+    {Example Corp - Internal Tools}
+    {Junior Developer}
+    {Springfield}
+    {Second role at the same company or a previous employer. Keep it short:
+     the main project, your contribution, and one measurable
+     outcome.\par\smallskip
+     \cvtech{Python}\cvtech{Flask}\cvtech{Redis}\cvtech{Jest}\cvtech{Git}}
+    {image/logo-a.png}
+    {\cvEntryGap} \\
+
+  \cvWorkEvent
+    {2021}
+    {Sample Organization}
+    {IT Support Intern}
+    {Shelbyville}
+    {Internship or first job. Highlight one concrete thing you delivered,
+     such as a tool, a migration or a process you improved.\par\smallskip
+     \cvtech{SQL}\cvtech{Excel}\cvtech{Networking}}
+    {image/logo-b.png}
+    {\cvEntryGapEnd} \\
+
+\end{tabular}
+
+%% ── Projects ────────────────────────────────────────────────────────────────
+%% \cvProjectEvent{dates}{title}{status}{description}{gap}
+%% status is optional: pass {} to hide it.
+\section*{Projects}
+
+\begin{tabular}{r | p{\cvTimelineTextWidth}}
+
+  \cvProjectEvent
+    {2025}
+    {Personal Project One}
+    {In development}
+    {A one-line pitch of the project followed by the most interesting
+     technical challenge you solved.\par\smallskip
+     \cvtech{Rust}\cvtech{WebAssembly}\cvtech{Algorithms}}
+    {\cvEntryGap} \\
+
+  \cvProjectEvent
+    {2024}
+    {Open Source Contribution}
+    {}
+    {What the project is, what you contributed, and a link or star count if
+     it helps.\par\smallskip
+     \cvtech{Go}\cvtech{Kubernetes}\cvtech{Open Source}}
+    {\cvEntryGap} \\
+
+  \cvProjectEvent
+    {2023}
+    {School Team Project}
+    {}
+    {Team size, your role, and the result (grade, award, demo,
+     users).\par\smallskip
+     \cvtech{Unity}\cvtech{C\#}\cvtech{Blender}\cvtech{Teamwork}}
+    {\cvEntryGapEnd} \\
+
+\end{tabular}
+
+%% ── Education ───────────────────────────────────────────────────────────────
+%% \cvEduEvent{dates}{degree}{school}{description}{gap}
+\section*{Education}
+
+\begin{tabular}{r | p{\cvEduTextWidth}}
+
+  \cvEduEvent
+    {2024--2026}
+    {Master's Degree in Computer Science}
+    {Example University, Springfield (Country)}
+    {Main courses or specialization: Distributed Systems, Machine Learning,
+     Computer Graphics.}
+    {\cvEntryGap} \\
+
+  \cvEduEvent
+    {2021--2024}
+    {Bachelor's Degree in Computer Science}
+    {Example University, Springfield (Country)}
+    {Algorithms, Data Structures, Databases, Networks, Software Engineering.}
+    {\cvEntryGapEnd} \\
+
+  %% Uncomment to add another entry (and change the gap of the one above
+  %% to {\cvEntryGap}):
+  %% \cvEduEvent
+  %%   {2018--2021}
+  %%   {High School Diploma}
+  %%   {Sample High School, Springfield (Country)}
+  %%   {Science track.}
+  %%   {\cvEntryGapEnd} \\
+
+\end{tabular}
+
+\vspace{0.5em}
+
+%% ── Languages & Interests ───────────────────────────────────────────────────
+%% \cvLanguage{language}{level}
+\begin{minipage}[t]{0.28\textwidth}
+  \section*{Languages}
+  \centering
+  \cvLanguage{English}{Native}\quad\cvLanguage{Spanish}{B2}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.68\textwidth}
+  \section*{Interests}
+  \centering
+  Hiking $\cdot$ Photography $\cdot$ Chess $\cdot$ Travel $\cdot$ Open Source
+\end{minipage}
+
+\end{document}

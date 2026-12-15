@@ -1,0 +1,8 @@
+# Keep line endings correct on every OS (bash breaks on CRLF, cmd prefers CRLF)
+* text=auto
+*.sh  text eol=lf
+*.bat text eol=crlf
+*.ps1 text eol=crlf
+*.png binary
+*.jpg binary
+*.pdf binary
