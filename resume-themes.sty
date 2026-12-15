@@ -1,0 +1,280 @@
+%% resume-themes.sty — Colour theme definitions for resume.cls
+%%
+%% Usage: loaded automatically by resume.cls — do not \usepackage this directly.
+%%
+%% To add a new theme:
+%%   1. Copy any \DeclareOption block below
+%%   2. Change the option name and the ten hex values
+%%   3. Use \documentclass[theme-yourname]{resume} in main.tex
+%%
+%% Colour semantics:
+%%   cvSurface        — main page background
+%%   cvMutedSurface   — sidebar / subtle background panels
+%%   cvPrimary        — header bar, section titles, strong UI elements
+%%   cvSecondary      — supporting text colour and background badges
+%%   cvAccent         — highlights: links, pills, timeline dots, badges
+%%   cvOutline        — borders, rule separators, tag outlines
+%%   cvText           — body text
+%%   cvTextMuted      — dates, subtitles, secondary labels
+%%   cvTextInverse    — text on dark/accent backgrounds (header, filled pills)
+%%   cvOutlineAccent  — variant of outline for accented elements (e.g. pill borders)
+%%
+
+\NeedsTeXFormat{LaTeX2e}[2022-11-01]
+\ProvidesPackage{resume-themes}[2026/04/20 CV colour themes]
+
+%% ── theme-light ─────────────────────────────────────────────────────────────
+\DeclareOption{theme-light}{
+  \definecolor{cv@S} {HTML}{FFFFFF}  
+  \definecolor{cv@MS}{HTML}{F4F4F7}  
+  \definecolor{cv@P} {HTML}{054271}  
+  \definecolor{cv@A} {HTML}{0984E3}
+  
+  \colorlet{cv@Se}{cv@A!15}          % 15% of Accent
+  \colorlet{cv@OA}{cv@A!40}          % 40% of Accent
+
+  \definecolor{cv@O} {HTML}{DFE6E9}  
+  \definecolor{cv@T} {HTML}{2D3436}  
+  \definecolor{cv@TM}{HTML}{636E72}  
+  \definecolor{cv@TI}{HTML}{FFFFFF}  
+  
+  \cvDefineTheme{cv@S}{cv@MS}{cv@P}{cv@Se}{cv@A}{cv@O}{cv@T}{cv@TM}{cv@TI}{cv@OA}
+}
+
+
+%% ── theme-midnight ──────────────────────────────────────────────────────────
+\DeclareOption{theme-midnight}{
+  \definecolor{cv@S} {HTML}{F9F9FB}
+  \definecolor{cv@MS}{HTML}{EBEEF2}
+  \definecolor{cv@P} {HTML}{1A2A3A}
+  \definecolor{cv@A} {HTML}{B76E79}
+  
+  \colorlet{cv@Se}{cv@A!15}
+  \colorlet{cv@OA}{cv@A!40}
+
+  \definecolor{cv@O} {HTML}{D8DCE4}
+  \definecolor{cv@T} {HTML}{1A2A3A}
+  \definecolor{cv@TM}{HTML}{6B7C93}
+  \definecolor{cv@TI}{HTML}{F9F9FB}
+  
+  \cvDefineTheme{cv@S}{cv@MS}{cv@P}{cv@Se}{cv@A}{cv@O}{cv@T}{cv@TM}{cv@TI}{cv@OA}
+}
+
+%% ── theme-plum ──────────────────────────────────────────────────────────────
+\DeclareOption{theme-plum}{
+  \definecolor{cv@S} {HTML}{FFFBFA}
+  \definecolor{cv@MS}{HTML}{F6F0F5}
+  \definecolor{cv@P} {HTML}{2D1B36}
+  \definecolor{cv@A} {HTML}{C4734F}
+  
+  \colorlet{cv@Se}{cv@A!15}
+  \colorlet{cv@OA}{cv@A!40}
+
+  \definecolor{cv@O} {HTML}{E6DCE6}
+  \definecolor{cv@T} {HTML}{2D1B36}
+  \definecolor{cv@TM}{HTML}{786878}
+  \definecolor{cv@TI}{HTML}{FFFBFA}
+  
+  \cvDefineTheme{cv@S}{cv@MS}{cv@P}{cv@Se}{cv@A}{cv@O}{cv@T}{cv@TM}{cv@TI}{cv@OA}
+}
+
+%% ── theme-amethyst ──────────────────────────────────────────────────────────
+\DeclareOption{theme-amethyst}{
+  \definecolor{cv@S} {HTML}{FFFFFF}
+  \definecolor{cv@MS}{HTML}{F8F7FA}
+  \definecolor{cv@P} {HTML}{3B3141}
+  \definecolor{cv@A} {HTML}{7A5C91}
+  
+  \colorlet{cv@Se}{cv@A!15}
+  \colorlet{cv@OA}{cv@A!40}
+
+  \definecolor{cv@O} {HTML}{E8E6EB}
+  \definecolor{cv@T} {HTML}{2D2430}
+  \definecolor{cv@TM}{HTML}{827B87}
+  \definecolor{cv@TI}{HTML}{FFFFFF}
+  
+  \cvDefineTheme{cv@S}{cv@MS}{cv@P}{cv@Se}{cv@A}{cv@O}{cv@T}{cv@TM}{cv@TI}{cv@OA}
+}
+
+%% ── theme-orchid ────────────────────────────────────────────────────────────
+\DeclareOption{theme-orchid}{
+  \definecolor{cv@S} {HTML}{FFFFFF}
+  \definecolor{cv@MS}{HTML}{2D0D2D}
+  \definecolor{cv@P} {HTML}{2D0D2D}
+  \definecolor{cv@A} {HTML}{9C27B0}
+  
+  \colorlet{cv@Se}{cv@A!15}
+  \colorlet{cv@OA}{cv@A!40}
+
+  \definecolor{cv@O} {HTML}{F3E5F5}
+  \definecolor{cv@T} {HTML}{212121}
+  \definecolor{cv@TM}{HTML}{757575}
+  \definecolor{cv@TI}{HTML}{FFFFFF}
+  
+  \cvDefineTheme{cv@S}{cv@MS}{cv@P}{cv@Se}{cv@A}{cv@O}{cv@T}{cv@TM}{cv@TI}{cv@OA}
+}
+
+%% ── theme-slate ─────────────────────────────────────────────────────────────
+\DeclareOption{theme-slate}{
+  \definecolor{cv@S} {HTML}{FFFFFF}
+  \definecolor{cv@MS}{HTML}{EDF0F4}
+  \definecolor{cv@P} {HTML}{2E3A4E}
+  \definecolor{cv@A} {HTML}{4A90D9}
+  
+  \colorlet{cv@Se}{cv@A!15}
+  \colorlet{cv@OA}{cv@A!40}
+
+  \definecolor{cv@O} {HTML}{D5DCE6}
+  \definecolor{cv@T} {HTML}{2E3A4E}
+  \definecolor{cv@TM}{HTML}{5F7080}
+  \definecolor{cv@TI}{HTML}{FFFFFF}
+  
+  \cvDefineTheme{cv@S}{cv@MS}{cv@P}{cv@Se}{cv@A}{cv@O}{cv@T}{cv@TM}{cv@TI}{cv@OA}
+}
+
+%% ── theme-sakura ────────────────────────────────────────────────────────────
+\DeclareOption{theme-sakura}{
+  \definecolor{cv@S} {HTML}{FFFBFC}
+  \definecolor{cv@MS}{HTML}{FAF0F3}
+  \definecolor{cv@P} {HTML}{2C1A24}
+  \definecolor{cv@A} {HTML}{D4627A}
+  
+  \colorlet{cv@Se}{cv@A!15}
+  \colorlet{cv@OA}{cv@A!40}
+
+  \definecolor{cv@O} {HTML}{F0D8DF}
+  \definecolor{cv@T} {HTML}{2C1A24}
+  \definecolor{cv@TM}{HTML}{7A5C68}
+  \definecolor{cv@TI}{HTML}{FFFBFC}
+  
+  \cvDefineTheme{cv@S}{cv@MS}{cv@P}{cv@Se}{cv@A}{cv@O}{cv@T}{cv@TM}{cv@TI}{cv@OA}
+}
+
+%% ── theme-ivory ─────────────────────────────────────────────────────────────
+\DeclareOption{theme-ivory}{
+  \definecolor{cv@S} {HTML}{FDF8F2}
+  \definecolor{cv@MS}{HTML}{F2EAE0}
+  \definecolor{cv@P} {HTML}{5C1A2E}
+  \definecolor{cv@A} {HTML}{A0293E}
+  
+  \colorlet{cv@Se}{cv@A!15}
+  \colorlet{cv@OA}{cv@A!40}
+
+  \definecolor{cv@O} {HTML}{E4D8CC}
+  \definecolor{cv@T} {HTML}{5C1A2E}
+  \definecolor{cv@TM}{HTML}{8C6070}
+  \definecolor{cv@TI}{HTML}{FDF8F2}
+  
+  \cvDefineTheme{cv@S}{cv@MS}{cv@P}{cv@Se}{cv@A}{cv@O}{cv@T}{cv@TM}{cv@TI}{cv@OA}
+}
+
+%% ── theme-nordic ────────────────────────────────────────────────────────────
+\DeclareOption{theme-nordic}{
+  \definecolor{cv@S} {HTML}{FFFFFF}
+  \definecolor{cv@MS}{HTML}{EEF1F5}
+  \definecolor{cv@P} {HTML}{243447}
+  \definecolor{cv@A} {HTML}{5B8DB8}
+  
+  \colorlet{cv@Se}{cv@A!15}
+  \colorlet{cv@OA}{cv@A!40}
+
+  \definecolor{cv@O} {HTML}{D4DCE8}
+  \definecolor{cv@T} {HTML}{243447}
+  \definecolor{cv@TM}{HTML}{6B7F92}
+  \definecolor{cv@TI}{HTML}{FFFFFF}
+  
+  \cvDefineTheme{cv@S}{cv@MS}{cv@P}{cv@Se}{cv@A}{cv@O}{cv@T}{cv@TM}{cv@TI}{cv@OA}
+}
+
+%% slate 8/10, sakura 8/10, ivory 7.5/10, nordic 7.5/10, midnight 6/10, plum 6/10, amethyst 6/10, orchid 5.5/10,
+%% ranked by my subjective impression of how well the colours work together and the overall vibe. All are good, just personal preference.
+
+%% ── theme-edgerunner — High-Contrast Tech ───────────────────────────────────
+\DeclareOption{theme-edgerunner}{
+  \definecolor{cv@S} {HTML}{FFFFFF}
+  \definecolor{cv@MS}{HTML}{F2F5F2}  % Very faint tech-green tint
+  \definecolor{cv@P} {HTML}{0D1117}  % Near Black
+  \definecolor{cv@A} {HTML}{CC0033}  % Trauma Red (slightly deepened for print)
+  
+  \colorlet{cv@Se}{cv@A!15}
+  \colorlet{cv@OA}{cv@A!40}
+
+  \definecolor{cv@O} {HTML}{DDE2DD}  
+  \definecolor{cv@T} {HTML}{0D1117}  
+  \definecolor{cv@TM}{HTML}{556B2F}  % Olive/Green for secondary info
+  \definecolor{cv@TI}{HTML}{FFFFFF}  
+  
+  \cvDefineTheme{cv@S}{cv@MS}{cv@P}{cv@Se}{cv@A}{cv@O}{cv@T}{cv@TM}{cv@TI}{cv@OA}
+}
+
+%% ── theme-virtua — Subtle Braindance ────────────────────────────────────────
+\DeclareOption{theme-virtua}{
+  \definecolor{cv@S} {HTML}{FCFBFF}
+  \definecolor{cv@MS}{HTML}{F4F0F7}  
+  \definecolor{cv@P} {HTML}{3D0066}  % Deep readable Purple
+  \definecolor{cv@A} {HTML}{990099}  % Magenta Accent
+  
+  \colorlet{cv@Se}{cv@A!15}
+  \colorlet{cv@OA}{cv@A!40}
+
+  \definecolor{cv@O} {HTML}{EBE0F0}  
+  \definecolor{cv@T} {HTML}{260040}  
+  \definecolor{cv@TM}{HTML}{7A00CC}  
+  \definecolor{cv@TI}{HTML}{FFFFFF}  
+  
+  \cvDefineTheme{cv@S}{cv@MS}{cv@P}{cv@Se}{cv@A}{cv@O}{cv@T}{cv@TM}{cv@TI}{cv@OA}
+}
+
+%% ── theme-frost ─────────────────────────────────────────────────────────────
+\DeclareOption{theme-frost}{
+  \definecolor{cv@S} {HTML}{FFFFFF}
+  \definecolor{cv@MS}{HTML}{F7F9FB}
+  \definecolor{cv@P} {HTML}{2B2F36}
+  \definecolor{cv@A} {HTML}{6C8EBF}
+  
+  \colorlet{cv@Se}{cv@A!15}
+  \colorlet{cv@OA}{cv@A!40}
+
+  \definecolor{cv@O} {HTML}{E3E8EF}
+  \definecolor{cv@T} {HTML}{2B2F36}
+  \definecolor{cv@TM}{HTML}{7A8594}
+  \definecolor{cv@TI}{HTML}{FFFFFF}
+  
+  \cvDefineTheme{cv@S}{cv@MS}{cv@P}{cv@Se}{cv@A}{cv@O}{cv@T}{cv@TM}{cv@TI}{cv@OA}
+}
+
+%% ── theme-emerald ───────────────────────────────────────────────────────────
+\DeclareOption{theme-emerald}{
+  \definecolor{cv@S} {HTML}{FFFFFF}
+  \definecolor{cv@MS}{HTML}{F2F7F5}
+  \definecolor{cv@P} {HTML}{1F3D36}
+  \definecolor{cv@A} {HTML}{2E8B57}
+  
+  \colorlet{cv@Se}{cv@A!15}
+  \colorlet{cv@OA}{cv@A!40}
+
+  \definecolor{cv@O} {HTML}{D7E6E1}
+  \definecolor{cv@T} {HTML}{1F3D36}
+  \definecolor{cv@TM}{HTML}{5F7F77}
+  \definecolor{cv@TI}{HTML}{FFFFFF}
+  
+  \cvDefineTheme{cv@S}{cv@MS}{cv@P}{cv@Se}{cv@A}{cv@O}{cv@T}{cv@TM}{cv@TI}{cv@OA}
+}
+
+%% ── theme-aegean ────────────────────────────────────────────────────────────
+\DeclareOption{theme-aegean}{
+  \definecolor{cv@S} {HTML}{FFFFFF}
+  \definecolor{cv@MS}{HTML}{F0F6FA}
+  \definecolor{cv@P} {HTML}{1B3A57}
+  \definecolor{cv@A} {HTML}{2A7ABF}
+  
+  \colorlet{cv@Se}{cv@A!15}
+  \colorlet{cv@OA}{cv@A!40}
+
+  \definecolor{cv@O} {HTML}{D6E2EC}
+  \definecolor{cv@T} {HTML}{1B3A57}
+  \definecolor{cv@TM}{HTML}{5C738A}
+  \definecolor{cv@TI}{HTML}{FFFFFF}
+  
+  \cvDefineTheme{cv@S}{cv@MS}{cv@P}{cv@Se}{cv@A}{cv@O}{cv@T}{cv@TM}{cv@TI}{cv@OA}
+}
